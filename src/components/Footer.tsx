@@ -5,7 +5,8 @@ export const Footer = () => {
 
                 {/* Brand & Address */}
                 <div className="col-span-1 md:col-span-2 flex flex-col gap-6">
-                    <a className="text-headline-md font-headline-md text-on-surface font-bold hover:text-neon-cyan transition-colors" href="#">
+                    {/* CHANGED: href="/" to route back home */}
+                    <a className="text-headline-md font-headline-md text-on-surface font-bold hover:text-neon-cyan transition-colors" href="/">
                         Paypass Labs
                     </a>
                     <p className="text-on-surface-variant text-sm max-w-md leading-relaxed italic border-l-2 border-border-subtle pl-4 mt-2">
@@ -16,16 +17,17 @@ export const Footer = () => {
                 {/* Legal Links */}
                 <div className="col-span-1 flex flex-col gap-4">
                     <h4 className="font-bold text-on-surface mb-2">Legal</h4>
-                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="#">Privacy Policy</a>
-                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="#">Terms of Service</a>
-                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="#">Compliance</a>
+                    {/* CHANGED: Mapped to /privacy, /terms, and /disclaimers */}
+                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="/privacy">Privacy Policy</a>
+                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="/terms">Terms of Service</a>
+                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="/disclaimers">Disclaimers</a>
                 </div>
 
                 {/* Company Links */}
                 <div className="col-span-1 flex flex-col gap-4">
                     <h4 className="font-bold text-on-surface mb-2">Company</h4>
-                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="#">Security Audit</a>
-                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="#">Contact Us</a>
+                    {/* CHANGED: Prepped the About Us link for our next step */}
+                    <a className="text-on-surface-variant hover:text-neon-cyan transition-colors text-sm hover:translate-x-1 inline-block" href="/about">About Us</a>
                 </div>
 
                 {/* Full Scrollable Disclaimer */}

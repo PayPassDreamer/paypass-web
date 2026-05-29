@@ -1,11 +1,8 @@
-import { useTranslation } from 'react-i18next';
-import { useState, useRef } from 'react'; // Removed useEffect
+import { useState, useRef } from 'react';
 
 export const AppShowcase = () => {
-    const { t } = useTranslation();
     const scrollRef = useRef<HTMLDivElement>(null);
     const [activeIndex, setActiveIndex] = useState(0);
-    // Removed isHovered state
 
     const items = [1, 2, 3, 4, 5];
 
@@ -34,8 +31,6 @@ export const AppShowcase = () => {
         }
     };
 
-    // Removed the entire useEffect auto-scroll block
-
     return (
         <section className="px-gutter py-section-gap overflow-hidden bg-surface-deep" id="app-experience">
             <div className="max-w-container-max mx-auto">
@@ -47,13 +42,12 @@ export const AppShowcase = () => {
                     <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Modern, intuitive, and built for performance.</p>
                 </div>
 
-                {/* Removed onMouseEnter, onMouseLeave, onTouchStart, and onTouchEnd */}
                 <div
                     ref={scrollRef}
                     onScroll={handleScroll}
                     className="flex overflow-x-auto gap-4 pb-8 snap-x snap-mandatory scroll-smooth cursor-grab reveal-up px-4 group hide-scrollbar"
                 >
-                    {items.map((item, index) => (
+                    {items.map((item) => (
                         <div key={item} className="flex-none w-[280px] md:w-[320px] snap-center">
                             <div className="relative rounded-[40px] overflow-hidden border-4 border-neon-cyan shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-surface-container-low aspect-[9/16]">
                                 <img alt={`Paypass App Screen ${item}`} className="w-full h-full object-contain" src={`/screen${item}.png`} />

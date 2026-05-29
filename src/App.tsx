@@ -13,13 +13,26 @@ import { Footer } from './components/Footer';
 import { Privacy } from './pages/Privacy';
 import { Terms } from './pages/Terms';
 import { Disclaimers } from './pages/Disclaimers';
+import { About } from './pages/About';
+import { TechSpecs } from './pages/TechSpecs'; // <-- ADD THIS IMPORT
 import { useEffect } from 'react';
 
 // We extract the landing page into its own component
 const LandingPage = () => {
     // Your animation logic stays here!
     useEffect(() => {
-        // ... (Keep your intersection observer and tilt logic here exactly as we had it before) ...
+        // Observer for reveal-up animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
+
+        return () => observer.disconnect();
     }, []);
 
     return (
@@ -45,10 +58,12 @@ function App() {
                 {/* The main landing page */}
                 <Route path="/" element={<LandingPage />} />
 
-                {/* The legal pages */}
+                {/* The legal and company pages */}
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/disclaimers" element={<Disclaimers />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/tech-specs" element={<TechSpecs />} /> {/* <-- ADD THIS ROUTE */}
             </Routes>
         </BrowserRouter>
     );
