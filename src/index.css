@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-neon-purple: #A855F7;
+  --color-neon-cyan: #22D3EE;
+  --color-success-green: #10B981;
+  --color-surface-deep: #0A0A0A;
+  --color-surface: #101415;
+  --color-surface-variant: #323537;
+  --color-on-surface: #e0e3e5;
+  --color-on-surface-variant: #cfc2d6;
+  --color-border-subtle: rgba(255, 255, 255, 0.1);
+  --color-surface-container-low: #191c1e;
+  --color-surface-container-lowest: #0b0f10;
+  --color-surface-container-high: #272a2c;
+
+  /* Spacing */
+  --spacing-stack-sm: 8px;
+  --spacing-stack-md: 16px;
+  --spacing-stack-lg: 32px;
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 20px;
+  --spacing-section-gap: 120px;
+  --spacing-container-max: 1280px;
+
+  /* Typography */
+  --font-headline-lg: "Inter", sans-serif;
+  --font-label-caps: "Geist", sans-serif;
+  --font-display-hero: "Inter", sans-serif;
+  --font-headline-md: "Inter", sans-serif;
+  --font-body-lg: "Inter", sans-serif;
+  --font-body-md: "Inter", sans-serif;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-gradient-xy: gradient-xy 15s ease infinite;
+  --animate-shimmer: shimmer 2.5s infinite;
+}
+
+/* Keyframes mapped for the animations above */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes gradient-xy {
+  0%, 100% {
+    background-size: 400% 400%;
+    background-position: left center;
+  }
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Global Base Styles */
+body {
+  background-color: var(--color-surface-deep);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Components */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--color-neon-purple), var(--color-neon-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-border-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border-radius: 1.5rem;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.gradient-border-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(34, 211, 238, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+  transition: all 0.3s ease;
+}
+
+.gradient-border-card:hover::before {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.8), rgba(34, 211, 238, 0.5));
+}
+
+/* Ultra-Subtle Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px; /* Made even thinner */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent; /* Completely invisible track */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.03); /* Almost invisible ghost thumb */
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15); /* Softly reveals itself only when hovered */
+}
+
+/* Add this below your custom-scrollbar code in src/index.css */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
